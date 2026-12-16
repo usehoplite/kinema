@@ -54,4 +54,17 @@ describe("formatting times", () => {
 		expect(formatClock(59.999)).toBe("0:59.99");
 		expect(formatClock(3723.5)).toBe("1:02:03.50");
 	});
+
+	test("clock keeps centiseconds that floats store just under", () => {
+		expect(formatClock(1.15)).toBe("0:01.15");
+		expect(formatClock(0.29)).toBe("0:00.29");
+		expect(formatClock(4.35)).toBe("0:04.35");
+		expect(formatClock(59.99)).toBe("0:59.99");
+		expect(formatClock(60)).toBe("1:00.00");
+		expect(formatClock(59.9999)).toBe("1:00.00");
+		expect(formatClock(0.009)).toBe("0:00.00");
+		expect(formatClock(0)).toBe("0:00.00");
+		expect(formatClock(-1)).toBe("0:00.00");
+		expect(formatClock(3600)).toBe("1:00:00.00");
+	});
 });

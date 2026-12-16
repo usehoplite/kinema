@@ -12,11 +12,12 @@ export function parseTimeArg(input: string, frameRate?: number | null): number {
 	return parsed.seconds;
 }
 
-/** m:ss.ss (or h:mm:ss.ss) for showing a time. */
+/** m:ss.ss (or h:mm:ss.ss) for showing a time. Truncates to the centisecond. */
 export function formatClock(seconds: number): string {
-	const total = Math.max(0, seconds);
-	const h = Math.floor(total / 3600);
-	const m = Math.floor((total % 3600) / 60);
-	const s = (Math.floor((total % 60) * 100) / 100).toFixed(2).padStart(5, "0");
+	// Go through whole milliseconds first: 1.15 * 100 is 114.99999999999999.
+	const cs = Math.floor(Math.round(Math.max(0, seconds) * 1000) / 10);
+	const h = Math.floor(cs / 360000);
+	const m = Math.floor((cs % 360000) / 6000);
+	const s = ((cs % 6000) / 100).toFixed(2).padStart(5, "0");
 	return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
 }
